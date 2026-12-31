@@ -1,0 +1,51 @@
+#include <stdio.h>
+#define SIZE 10
+#define EMPTY -1
+
+int table[SIZE];
+
+void insert(int id) {
+    for (int i = 0; i < SIZE; i++) {
+        int pos = (id % SIZE + i) % SIZE;    /* linear probing */
+        if (table[pos] == EMPTY) {
+            table[pos] = id;
+            printf("Book %d stored at index %d\n", id, pos);
+            return;
+        }
+        printf("Collision for %d at index %d\n", id, pos);
+    }
+    printf("Table full, cannot store %d\n", id);
+}
+
+void search(int id) {
+    for (int i = 0; i < SIZE; i++) {
+        int pos = (id % SIZE + i) % SIZE;
+        if (table[pos] == EMPTY) break;
+        if (table[pos] == id) {
+            printf("Book %d found at index %d\n", id, pos);
+            return;
+        }
+    }
+    printf("Book %d not found\n", id);
+}
+
+void display(void) {
+    printf("\nIndex\tBook ID\n");
+    for (int i = 0; i < SIZE; i++) {
+        if (table[i] == EMPTY) printf("%d\t--\n", i);
+        else printf("%d\t%d\n", i, table[i]);
+    }
+}
+
+int main(void) {
+    int books[] = {101, 111, 121, 205, 309, 419};
+    int n = sizeof(books) / sizeof(books[0]);
+
+    for (int i = 0; i < SIZE; i++) table[i] = EMPTY;
+    for (int i = 0; i < n; i++) insert(books[i]);
+
+    display();
+    search(121);
+    search(500);
+    return 0;
+}
